@@ -3,54 +3,45 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0A0A0B;
-  --bg-secondary: #141415;
-  --bg-tertiary: #1C1C1E;
-  --accent-primary: #F5F5F5;
-  --accent-secondary: #A1A1AA;
-  --accent-tertiary: #52525B;
+  --bg-primary: #0A0A0F;
+  --bg-secondary: #12121A;
+  --bg-tertiary: #1A1A25;
+  --accent-gold: #D4A853;
+  --accent-gold-light: #E8C87A;
+  --accent-gold-dark: #B8943F;
+  --text-primary: #FAFAF9;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #71717A;
+  --border-subtle: #27272A;
 }
 
 @layer base {
-  * {
-    @apply border-[#52525B]/30;
-  }
-  body {
-    @apply bg-[#0A0A0B] text-[#F5F5F5];
-  }
+  * { @apply border-[#27272A]; }
+  body { @apply bg-[#0A0A0F] text-[#FAFAF9]; }
 }
 
 @layer utilities {
-  .font-mono-nums {
-    font-variant-numeric: tabular-nums;
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[#D4A853] via-[#E8C87A] to-[#D4A853] bg-clip-text text-transparent;
+  }
+  .bg-gradient-radial-gold {
+    background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 168, 83, 0.15), transparent);
   }
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0A0A0F; }
+::-webkit-scrollbar-thumb { background: #27272A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3F3F46; }
 
-::-webkit-scrollbar-track {
-  background: #0A0A0B;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #52525B;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #71717A;
-}
-
-/* Selection color */
 ::selection {
-  background: rgba(245, 245, 245, 0.2);
-  color: #F5F5F5;
+  background: rgba(212, 168, 83, 0.25);
+  color: #FAFAF9;
+}
+
+:focus-visible {
+  outline: 2px solid #D4A853;
+  outline-offset: 2px;
 }
